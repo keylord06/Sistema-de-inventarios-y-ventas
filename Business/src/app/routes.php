@@ -10,6 +10,14 @@ $app->group('/api', function (RouteCollectorProxy $api) {
     $endpoint->post('/refresh-session/{id}', Auth::class . ':refreshSession');
   });
 
+  // Usuario: solo Admin (rol_id 1) puede ver y gestionar las cuentas del sistema.
+  $api->group('/usuario', function (RouteCollectorProxy $endpoint) {
+    $endpoint->get('[/{id}]', Usuario::class . ':read')->add(soloRoles([1]));
+    $endpoint->post('', Usuario::class . ':create')->add(soloRoles([1]));
+    $endpoint->put('/{id}', Usuario::class . ':update')->add(soloRoles([1]));
+    $endpoint->delete('/{id}', Usuario::class . ':delete')->add(soloRoles([1]));
+  });
+
   // Solo Admin (rol_id 1) puede crear/editar/borrar el catálogo (categoria, proveedor, producto).
   $api->group('/categoria', function (RouteCollectorProxy $endpoint) {
     $endpoint->get('[/{id}]', Categoria::class . ':read');

@@ -1,9 +1,14 @@
 <h2 mat-dialog-title>{{ data ? 'Editar Categoría' : 'Nueva Categoría' }}</h2>
 <mat-dialog-content>
-  <form [formGroup]="formCategoria" style="padding-top: 8px;">
+  <form id="frmCategoria" [formRoot]="frmCategoria" style="padding-top: 8px;">
     <mat-form-field appearance="outline" class="w-100">
       <mat-label>Nombre de Categoría</mat-label>
-      <input matInput formControlName="nombre">
+      <input matInput [formField]="frmCategoria.nombre">
+      @if (frmCategoria.nombre().touched() && frmCategoria.nombre().invalid()) {
+        @for (error of frmCategoria.nombre().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
     </mat-form-field>
     @if (errorMsg()) {
       <p style="color: #dc2626; font-size: 13px; margin: 0;">{{ errorMsg() }}</p>
@@ -12,5 +17,5 @@
 </mat-dialog-content>
 <mat-dialog-actions align="end">
   <button mat-button mat-dialog-close>Cancelar</button>
-  <button mat-flat-button color="primary" (click)="guardar()" [disabled]="formCategoria.invalid">Guardar</button>
+  <button mat-flat-button color="primary" type="submit" form="frmCategoria" [disabled]="frmCategoria().invalid()">Guardar</button>
 </mat-dialog-actions>

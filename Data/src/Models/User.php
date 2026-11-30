@@ -21,7 +21,8 @@ class User extends Model{
     ];
 
     protected $hidden =[
-        'password'
+        'password',
+        'tkRef'
     ];
 
     protected $casts= [

@@ -7,6 +7,7 @@ import { ProveedorComponent } from './components/proveedor-component/proveedor-c
 import { ClienteComponent } from './components/cliente-component/cliente-component';
 import { VentaComponent } from './components/venta-component/venta-component';
 import { ReportesComponent } from './components/reportes-component/reportes-component';
+import { UsuarioComponent } from './components/usuario-component/usuario-component';
 import { Error403Component } from './components/error403-component/error403-component';
 import { Error404Component } from './components/error404-component/error404-component';
 import { authGuard } from './shared/helpers/guards/auth-guard';
@@ -21,6 +22,7 @@ export const routes: Routes = [
   { path: 'clientes', component: ClienteComponent, canActivate: [authGuard] },
   { path: 'ventas', component: VentaComponent, canActivate: [authGuard] },
   { path: 'reportes', component: ReportesComponent, canActivate: [authGuard] },
+  { path: 'usuarios', component: UsuarioComponent, canActivate: [authGuard], data: { roles: ['Admin'] } },
   { path: 'error403', component: Error403Component },
   { path: '**', component: Error404Component }
 ];

@@ -1,49 +1,80 @@
 <h2 mat-dialog-title>{{ data ? 'Editar Producto' : 'Nuevo Producto' }}</h2>
 
 <mat-dialog-content>
-  <form [formGroup]="formProducto" style="display: flex; flex-direction: column; gap: 6px; padding-top: 8px;">
+  <form id="frmProducto" [formRoot]="frmProducto" style="display: flex; flex-direction: column; gap: 6px; padding-top: 8px;">
     <mat-form-field appearance="outline">
       <mat-label>Código</mat-label>
-      <input matInput formControlName="codigo" placeholder="7441000000011">
+      <input matInput [formField]="frmProducto.codigo" placeholder="7441000000011">
+      @if (frmProducto.codigo().touched() && frmProducto.codigo().invalid()) {
+        @for (error of frmProducto.codigo().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
     </mat-form-field>
 
     <mat-form-field appearance="outline">
       <mat-label>Nombre</mat-label>
-      <input matInput formControlName="nombre">
+      <input matInput [formField]="frmProducto.nombre">
+      @if (frmProducto.nombre().touched() && frmProducto.nombre().invalid()) {
+        @for (error of frmProducto.nombre().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
     </mat-form-field>
 
     <div style="display: flex; gap: 12px;">
       <mat-form-field appearance="outline" class="w-100">
         <mat-label>ID Categoría</mat-label>
-        <input matInput type="number" formControlName="categoria_id">
+        <input matInput type="number" [formField]="frmProducto.categoria_id">
+        @if (frmProducto.categoria_id().touched() && frmProducto.categoria_id().invalid()) {
+          @for (error of frmProducto.categoria_id().errors(); track error.kind) {
+            <mat-error>{{ error.message }}</mat-error>
+          }
+        }
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="w-100">
         <mat-label>ID Proveedor (Opcional)</mat-label>
-        <input matInput type="number" formControlName="proveedor_id">
+        <input matInput type="number" [formField]="frmProducto.proveedor_id">
       </mat-form-field>
     </div>
 
     <mat-form-field appearance="outline">
       <mat-label>Precio</mat-label>
-      <input matInput type="number" formControlName="precio">
+      <input matInput type="number" [formField]="frmProducto.precio">
+      @if (frmProducto.precio().touched() && frmProducto.precio().invalid()) {
+        @for (error of frmProducto.precio().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
     </mat-form-field>
 
     <div style="display: flex; gap: 12px;">
       <mat-form-field appearance="outline" class="w-100">
         <mat-label>Stock</mat-label>
-        <input matInput type="number" formControlName="stock">
+        <input matInput type="number" [formField]="frmProducto.stock">
+        @if (frmProducto.stock().touched() && frmProducto.stock().invalid()) {
+          @for (error of frmProducto.stock().errors(); track error.kind) {
+            <mat-error>{{ error.message }}</mat-error>
+          }
+        }
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="w-100">
         <mat-label>Stock Mínimo</mat-label>
-        <input matInput type="number" formControlName="stock_minimo">
+        <input matInput type="number" [formField]="frmProducto.stock_minimo">
+        @if (frmProducto.stock_minimo().touched() && frmProducto.stock_minimo().invalid()) {
+          @for (error of frmProducto.stock_minimo().errors(); track error.kind) {
+            <mat-error>{{ error.message }}</mat-error>
+          }
+        }
       </mat-form-field>
     </div>
 
-    <mat-checkbox formControlName="activo" color="primary">
+    <label style="display: flex; align-items: center; gap: 8px;">
+      <input type="checkbox" [formField]="frmProducto.activo">
       Producto activo
-    </mat-checkbox>
+    </label>
 
     @if (errorMsg()) {
       <p style="color: #dc2626; font-size: 13px; margin: 0;">{{ errorMsg() }}</p>
@@ -53,7 +84,7 @@
 
 <mat-dialog-actions align="end">
   <button mat-button mat-dialog-close>Cancelar</button>
-  <button mat-flat-button color="primary" (click)="guardar()" [disabled]="formProducto.invalid">
+  <button mat-flat-button color="primary" type="submit" form="frmProducto" [disabled]="frmProducto().invalid()">
     Guardar
   </button>
 </mat-dialog-actions>

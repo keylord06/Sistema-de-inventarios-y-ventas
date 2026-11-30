@@ -18,6 +18,13 @@ $app->group('/api', function (RouteCollectorProxy $api) {
         $endpoint->post('/verify_token/{id:[0-9]+}', Auth::class . ':verifyToken');
     });
 
+    $api->group('/usuario', function (RouteCollectorProxy $endpoint) {
+        $endpoint->get('[/{id:[0-9]+}]', Usuario::class . ':read');
+        $endpoint->post('', Usuario::class . ':create');
+        $endpoint->put('/{id:[0-9]+}', Usuario::class . ':update');
+        $endpoint->delete('/{id:[0-9]+}', Usuario::class . ':delete');
+    });
+
     $api->group('/categoria', function (RouteCollectorProxy $endpoint) {
         $endpoint->get('[/{id:[0-9]+}]', Categoria::class . ':read');
         $endpoint->post('', Categoria::class . ':create');

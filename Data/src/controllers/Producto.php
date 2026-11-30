@@ -114,6 +114,7 @@ class Producto extends BaseController {
         $precio = filter_var($data['precio'] ?? null, FILTER_VALIDATE_FLOAT);
         $stock = filter_var($data['stock'] ?? 0, FILTER_VALIDATE_INT);
         $stockMinimo = filter_var($data['stock_minimo'] ?? 5, FILTER_VALIDATE_INT);
+        $activo = filter_var($data['activo'] ?? true, FILTER_VALIDATE_BOOLEAN);
 
         if ($codigo === '' || mb_strlen($codigo) > 50) {
             $errors['codigo'] = 'Es obligatorio y debe tener máximo 50 caracteres.';
@@ -151,7 +152,7 @@ class Producto extends BaseController {
                 'precio' => $precio,
                 'stock' => $stock,
                 'stock_minimo' => $stockMinimo,
-                'activo' => true,
+                'activo' => $activo,
             ]);
         } catch (QueryException $e) {
             return $this->errorEscritura($response, $e);

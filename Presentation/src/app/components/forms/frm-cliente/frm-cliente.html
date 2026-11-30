@@ -1,24 +1,39 @@
 <h2 mat-dialog-title>{{ data ? 'Editar Cliente' : 'Nuevo Cliente' }}</h2>
 <mat-dialog-content>
-  <form [formGroup]="formCliente" style="display: flex; flex-direction: column; gap: 6px; padding-top: 8px;">
+  <form id="frmCliente" [formRoot]="frmCliente" style="display: flex; flex-direction: column; gap: 6px; padding-top: 8px;">
     <mat-form-field appearance="outline">
       <mat-label>Cédula</mat-label>
-      <input matInput formControlName="cedula" placeholder="1-1111-1111">
+      <input matInput [formField]="frmCliente.cedula" placeholder="1-1111-1111">
+      @if (frmCliente.cedula().touched() && frmCliente.cedula().invalid()) {
+        @for (error of frmCliente.cedula().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
     </mat-form-field>
 
     <mat-form-field appearance="outline">
       <mat-label>Nombre Completo</mat-label>
-      <input matInput formControlName="nombre_completo">
+      <input matInput [formField]="frmCliente.nombre_completo">
+      @if (frmCliente.nombre_completo().touched() && frmCliente.nombre_completo().invalid()) {
+        @for (error of frmCliente.nombre_completo().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
     </mat-form-field>
 
     <mat-form-field appearance="outline">
       <mat-label>Teléfono</mat-label>
-      <input matInput formControlName="telefono">
+      <input matInput [formField]="frmCliente.telefono!">
     </mat-form-field>
 
     <mat-form-field appearance="outline">
       <mat-label>Correo electrónico</mat-label>
-      <input matInput type="email" formControlName="email">
+      <input matInput type="email" [formField]="frmCliente.email!">
+      @if (frmCliente.email!().touched() && frmCliente.email!().invalid()) {
+        @for (error of frmCliente.email!().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
     </mat-form-field>
     @if (errorMsg()) {
       <p style="color: #dc2626; font-size: 13px; margin: 0;">{{ errorMsg() }}</p>
@@ -27,5 +42,5 @@
 </mat-dialog-content>
 <mat-dialog-actions align="end">
   <button mat-button mat-dialog-close>Cancelar</button>
-  <button mat-flat-button color="primary" (click)="guardar()" [disabled]="formCliente.invalid">Guardar</button>
+  <button mat-flat-button color="primary" type="submit" form="frmCliente" [disabled]="frmCliente().invalid()">Guardar</button>
 </mat-dialog-actions>
