@@ -15,3 +15,4 @@ Data/.env
 db_password.txt
 db_app_password.txt
 .env.prod
+Business/.phpunit.cache/

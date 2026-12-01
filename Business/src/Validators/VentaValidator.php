@@ -11,12 +11,12 @@ final class VentaValidator{
     $errores = [];
 
     $clienteId = $data['cliente_id'] ?? null;
-    if ($clienteId !== null && !v::intType()->positive()->validate($clienteId)) {
+    if ($clienteId !== null && !v::intType()->positive()->isValid($clienteId)) {
         $errores['cliente_id'] = 'Debe ser un entero positivo o null.';
     }
 
     $usuarioId = $data['usuario_id'] ?? null;
-    if (!v::intType()->positive()->validate($usuarioId)) {
+    if (!v::intType()->positive()->isValid($usuarioId)) {
         $errores['usuario_id'] = 'El usuario_id es obligatorio y debe ser un entero positivo.';
     }
 
@@ -27,7 +27,7 @@ final class VentaValidator{
         foreach ($items as $i => $item) {
             $productoId = $item['producto_id'] ?? null;
             $cantidad = $item['cantidad'] ?? null;
-            if (!v::intType()->positive()->validate($productoId) || !v::intType()->positive()->validate($cantidad)) {
+            if (!v::intType()->positive()->isValid($productoId) || !v::intType()->positive()->isValid($cantidad)) {
                 $errores["items.{$i}"] = 'producto_id y cantidad deben ser enteros positivos.';
             }
         }
