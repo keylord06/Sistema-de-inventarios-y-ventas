@@ -193,9 +193,15 @@ importers:
       '@capacitor/android':
         specifier: ^8.6.3
         version: 8.6.3(@capacitor/core@8.6.3)
+      '@capacitor/camera':
+        specifier: 8.2.7
+        version: 8.2.7(@capacitor/core@8.6.3)
       '@capacitor/core':
         specifier: ^8.6.3
         version: 8.6.3
+      '@capacitor/preferences':
+        specifier: 8.0.1
+        version: 8.0.1(@capacitor/core@8.6.3)
       rxjs:
         specifier: ~7.8.0
         version: 7.8.2
@@ -457,6 +463,11 @@ packages:
     peerDependencies:
       '@capacitor/core': ^8.6.0
 
+  '@capacitor/camera@8.2.7':
+    resolution: {integrity: sha512-j5xRwPH+cxeOHvzAszELC5ZhSyMni4vdCdQLvNAkwSE2IqMAsYH5d04NOdKxfzb5tibCFI6L9eorQxZ4SnEyvQ==}
+    peerDependencies:
+      '@capacitor/core': '>=8.0.0'
+
   '@capacitor/cli@8.6.3':
     resolution: {integrity: sha512-HBZ5mb9CNv5TzEW+vjB3aWKi7JIZRb7ExxsVaH/OLd19qXlarWxc2vUXAKtM6Zl2LmTb/rX8hN1q1BvwO7gb7w==}
     engines: {node: '>=22.0.0'}
@@ -464,6 +475,11 @@ packages:
 
   '@capacitor/core@8.6.3':
     resolution: {integrity: sha512-WJ/DM2OTriEED5sI4jUyJU0NL3QJ/YenS2+SepW/nghMA5ixFJhm8NqGWdqDYYg+eRtJkjD8PcXtIxy4zTP0PA==}
+
+  '@capacitor/preferences@8.0.1':
+    resolution: {integrity: sha512-T6no3ebi79XJCk91U3Jp/liJUwgBdvHR+s6vhvPkPxSuch7z3zx5Rv1bdWM6sWruNx+pViuEGqZvbfCdyBvcHQ==}
+    peerDependencies:
+      '@capacitor/core': '>=8.0.0'
 
   '@emnapi/core@2.0.0-alpha.6':
     resolution: {integrity: sha512-MNVvMV7WtEJMgqaWJMvCyupK7Oi8sZctUIgPRZTsiS3cVvefk8DXPflOU3MSBddtj/rrYHygpYgpHDgwXnI3+w==}
@@ -3157,6 +3173,10 @@ snapshots:
     dependencies:
       '@capacitor/core': 8.6.3
 
+  '@capacitor/camera@8.2.7(@capacitor/core@8.6.3)':
+    dependencies:
+      '@capacitor/core': 8.6.3
+
   '@capacitor/cli@8.6.3(supports-color@8.1.1)':
     dependencies:
       '@ionic/cli-framework-output': 2.2.8(supports-color@8.1.1)
@@ -3183,6 +3203,10 @@ snapshots:
   '@capacitor/core@8.6.3':
     dependencies:
       tslib: 2.9.1
+
+  '@capacitor/preferences@8.0.1(@capacitor/core@8.6.3)':
+    dependencies:
+      '@capacitor/core': 8.6.3
 
   '@emnapi/core@2.0.0-alpha.6':
     dependencies:

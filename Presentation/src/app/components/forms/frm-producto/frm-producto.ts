@@ -4,8 +4,10 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { ProductoModel } from '../../../shared/models/product-model';
 import { ProductoService } from '../../../shared/services/producto-service';
+import { FotoProductoService } from '../../../shared/services/foto-producto.service';
 import { mensajeDeError } from '../../../shared/helpers/error-message';
 
 @Component({
@@ -16,6 +18,7 @@ import { mensajeDeError } from '../../../shared/helpers/error-message';
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
+    MatIconModule,
     FormRoot,
     FormField
   ],
@@ -24,10 +27,12 @@ import { mensajeDeError } from '../../../shared/helpers/error-message';
 })
 export class FrmProducto {
   private productoService = inject(ProductoService);
+  private fotoService = inject(FotoProductoService);
   private dialogRef = inject(MatDialogRef<FrmProducto>);
   data = inject<ProductoModel | null>(MAT_DIALOG_DATA);
 
   errorMsg = signal<string>('');
+  foto = signal<string | null>(null);
 
   objProducto = signal<ProductoModel>({
     codigo: this.data?.codigo ?? '',
@@ -58,10 +63,48 @@ export class FrmProducto {
           : this.productoService.crear(datos);
 
         peticion.subscribe({
-          next: () => this.dialogRef.close(true),
+          next: async () => {
+            await this.guardarFoto(datos.codigo);
+            this.dialogRef.close(true);
+          },
           error: (err: unknown) => this.errorMsg.set(mensajeDeError(err))
         });
       }
     }
   });
+
+  constructor() {
+    // Al editar, carga la foto que ya estaba guardada en el teléfono
+    if (this.data?.codigo) {
+      this.fotoService.obtener(this.data.codigo).then((f) => this.foto.set(f));
+    }
+  }
+
+  async tomarFoto(): Promise<void> {
+    try {
+      const nueva = await this.fotoService.tomarFoto();
+      if (nueva) this.foto.set(nueva);
+    } catch {
+      // El usuario cerró la cámara sin tomar foto
+    }
+  }
+
+  quitarFoto(): void {
+    this.foto.set(null);
+  }
+
+  private async guardarFoto(codigo: string): Promise<void> {
+    // Si cambiaron el código del producto, se borra la foto con el código viejo
+    const codigoAnterior = this.data?.codigo;
+    if (codigoAnterior && codigoAnterior !== codigo) {
+      await this.fotoService.eliminar(codigoAnterior);
+    }
+
+    const foto = this.foto();
+    if (foto) {
+      await this.fotoService.guardar(codigo, foto);
+    } else {
+      await this.fotoService.eliminar(codigo);
+    }
+  }
 }

@@ -76,6 +76,25 @@
       Producto activo
     </label>
 
+        <div style="display: flex; align-items: center; gap: 12px; margin: 4px 0;">
+      @if (foto()) {
+        <img [src]="foto()" alt="Foto del producto"
+             style="width: 72px; height: 72px; object-fit: cover; border-radius: 8px;">
+      } @else {
+        <div style="width: 72px; height: 72px; border-radius: 8px; background: #f3f4f6;
+                    display: flex; align-items: center; justify-content: center; color: #9ca3af;">
+          <mat-icon>image</mat-icon>
+        </div>
+      }
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <button mat-stroked-button type="button" (click)="tomarFoto()">
+          <mat-icon>photo_camera</mat-icon> Tomar foto
+        </button>
+        @if (foto()) {
+          <button mat-button type="button" color="warn" (click)="quitarFoto()">Quitar foto</button>
+        }
+      </div>
+    </div>
     @if (errorMsg()) {
       <p style="color: #dc2626; font-size: 13px; margin: 0;">{{ errorMsg() }}</p>
     }

@@ -6,6 +6,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ProductoModel } from '../../shared/models/product-model';
 import { ProductoService } from '../../shared/services/producto-service';
+import { FotoProductoService } from '../../shared/services/foto-producto.service';
 import { FrmProducto } from '../forms/frm-producto/frm-producto';
 import { DialogoGeneral } from '../forms/dialogo-general/dialogo-general';
 import { mensajeDeError } from '../../shared/helpers/error-message';
@@ -25,10 +26,12 @@ import { mensajeDeError } from '../../shared/helpers/error-message';
 })
 export class ProductoComponent implements OnInit {
   private productoService = inject(ProductoService);
+  private fotoService = inject(FotoProductoService);
   private dialog = inject(MatDialog);
 
   productos = signal<ProductoModel[]>([]);
-  columnas: string[] = ['codigo', 'nombre', 'precio', 'stock', 'stock_minimo', 'activo', 'acciones'];
+  fotos = signal<Record<string, string>>({});
+  columnas: string[] = ['foto', 'codigo', 'nombre', 'precio', 'stock', 'stock_minimo', 'activo', 'acciones'];
 
   ngOnInit(): void {
     this.cargarProductos();
@@ -36,8 +39,21 @@ export class ProductoComponent implements OnInit {
 
   cargarProductos(): void {
     this.productoService.listar().subscribe({
-      next: (data) => this.productos.set(data)
+      next: (data) => {
+        this.productos.set(data);
+        this.cargarFotos(data);
+      }
     });
+  }
+
+  // Lee del teléfono la foto guardada de cada producto
+  private async cargarFotos(productos: ProductoModel[]): Promise<void> {
+    const fotos: Record<string, string> = {};
+    for (const p of productos) {
+      const foto = await this.fotoService.obtener(p.codigo);
+      if (foto) fotos[p.codigo] = foto;
+    }
+    this.fotos.set(fotos);
   }
 
   abrirFormulario(producto?: ProductoModel): void {
@@ -63,7 +79,10 @@ export class ProductoComponent implements OnInit {
     ref.afterClosed().subscribe((confirmado) => {
       if (confirmado && producto.id) {
         this.productoService.eliminar(producto.id).subscribe({
-          next: () => this.cargarProductos(),
+          next: () => {
+            this.fotoService.eliminar(producto.codigo);
+            this.cargarProductos();
+          },
           error: (err) => alert(mensajeDeError(err))
         });
       }
