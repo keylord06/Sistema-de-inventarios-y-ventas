@@ -1,0 +1,14 @@
+# Contexto de build de Data/ y Business/ (raiz del repositorio).
+# Sin esto, cada build de esos dos servicios subiria tambien node_modules
+# y la carpeta android/ de Presentation, que no se usan para nada ahi.
+.git
+.github
+.vscode
+mysql
+db_dump
+Presentation
+**/vendor
+**/node_modules
+**/.env
+db_password.txt
+db_app_password.txt

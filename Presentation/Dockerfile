@@ -12,10 +12,19 @@ COPY . .
 
 RUN pnpm build
 
-FROM nginx:alpine
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+FROM nginx:1.29-alpine
 
+# Plantilla procesada por envsubst al arrancar (imagen oficial de nginx)
+COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist/Presentation/browser/ /usr/share/nginx/html/
+
+# PORT: puerto donde escucha nginx (los PaaS lo inyectan).
+# BUSINESS_URL: URL base de la capa de negocio SIN /api y SIN "/" final.
+#   Docker Compose -> http://webnegocio
+#   Render         -> https://proyecto1-negocio.onrender.com
+ENV PORT=80 \
+    BUSINESS_URL=http://webnegocio \
+    NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
 
 EXPOSE 80
 

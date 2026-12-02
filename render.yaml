@@ -1,0 +1,69 @@
+# ==========================================================================
+#  Blueprint de Render (https://render.com) - 3 servicios web gratuitos
+#  Va en la RAIZ del repositorio. Render > New > Blueprint > elegir el repo.
+#  La base de datos MySQL se aloja aparte (Aiven, plan gratuito).
+#
+#  Los nombres generan URLs https://<name>.onrender.com. Si un nombre ya esta
+#  ocupado Render agrega un sufijo: revise las URLs reales en el panel y
+#  corrija API_DATA y BUSINESS_URL si es necesario.
+# ==========================================================================
+services:
+  # ---------------- Capa de DATOS ----------------
+  - type: web
+    name: proyecto1-datos
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerContext: .
+    dockerfilePath: ./Data/Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: DB_HOST
+        sync: false              # host de Aiven, p.ej. mysql-xxxx.aivencloud.com
+      - key: DB_PORT
+        sync: false              # puerto de Aiven, p.ej. 12345
+      - key: DB_USER
+        value: avnadmin
+      - key: DB_PASSW
+        sync: false
+      - key: DB_NAME
+        value: inventario_ventas
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SSL_CA
+        value: /etc/secrets/ca.pem   # subir ca.pem de Aiven como "Secret File"
+
+  # ---------------- Capa de NEGOCIO ----------------
+  - type: web
+    name: proyecto1-negocio
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerContext: .
+    dockerfilePath: ./Business/Dockerfile
+    envVars:
+      - key: KEY
+        generateValue: true
+      - key: API_DATA
+        value: https://proyecto1-datos.onrender.com/api
+      - key: API_TIMEOUT
+        value: "60"              # el plan gratis "duerme": dar tiempo al arranque en frio
+      - key: JWT_TTL
+        value: "3600"
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://proyecto1-inventario.onrender.com
+
+  # ---------------- Capa de PRESENTACION ----------------
+  - type: web
+    name: proyecto1-inventario
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerContext: ./Presentation
+    dockerfilePath: ./Presentation/Dockerfile
+    envVars:
+      - key: BUSINESS_URL
+        value: https://proyecto1-negocio.onrender.com
