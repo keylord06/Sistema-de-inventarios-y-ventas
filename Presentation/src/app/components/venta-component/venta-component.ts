@@ -6,6 +6,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { VentaModel } from '../../shared/models/venta-model';
 import { VentaService } from '../../shared/services/venta-service';
+import { AuthService } from '../../shared/services/auth.service';
 import { FrmVenta } from '../forms/frm-venta/frm-venta';
 import { DialogoGeneral } from '../forms/dialogo-general/dialogo-general';
 import { mensajeDeError } from '../../shared/helpers/error-message';
@@ -20,6 +21,7 @@ import { mensajeDeError } from '../../shared/helpers/error-message';
 export class VentaComponent implements OnInit {
   private ventaService = inject(VentaService);
   private dialog = inject(MatDialog);
+  authService = inject(AuthService);
 
   ventas = signal<VentaModel[]>([]);
   columnas: string[] = ['id', 'cliente_id', 'fecha', 'total', 'estado', 'acciones'];

@@ -3,12 +3,17 @@
   <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 8px;">
     <mat-form-field appearance="outline">
       <mat-label>Cliente (Opcional)</mat-label>
-      <mat-select [(ngModel)]="clienteSeleccionado">
+      <input matInput
+             placeholder="Cédula o nombre (vacío = Cliente General)"
+             [ngModel]="busquedaCliente()"
+             (ngModelChange)="busquedaCliente.set($event)"
+             [matAutocomplete]="autoCliente">
+      <mat-autocomplete #autoCliente="matAutocomplete" (optionSelected)="seleccionarCliente($event.option.value)">
         <mat-option [value]="null">Cliente General</mat-option>
-        @for (c of clientes(); track c.id) {
-          <mat-option [value]="c.id">{{ c.nombre_completo }} ({{ c.cedula }})</mat-option>
+        @for (c of clientesFiltrados(); track c.id) {
+          <mat-option [value]="c">{{ c.nombre_completo }} ({{ c.cedula }})</mat-option>
         }
-      </mat-select>
+      </mat-autocomplete>
     </mat-form-field>
 
     <div style="display: flex; gap: 8px; align-items: center;">

@@ -7,7 +7,9 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ProductoModel } from '../../shared/models/product-model';
 import { ProductoService } from '../../shared/services/producto-service';
 import { FotoProductoService } from '../../shared/services/foto-producto.service';
+import { AuthService } from '../../shared/services/auth.service';
 import { FrmProducto } from '../forms/frm-producto/frm-producto';
+import { FrmEntradaStock } from '../forms/frm-entrada-stock/frm-entrada-stock';
 import { DialogoGeneral } from '../forms/dialogo-general/dialogo-general';
 import { mensajeDeError } from '../../shared/helpers/error-message';
 
@@ -28,6 +30,7 @@ export class ProductoComponent implements OnInit {
   private productoService = inject(ProductoService);
   private fotoService = inject(FotoProductoService);
   private dialog = inject(MatDialog);
+  authService = inject(AuthService);
 
   productos = signal<ProductoModel[]>([]);
   fotos = signal<Record<string, string>>({});
@@ -60,6 +63,23 @@ export class ProductoComponent implements OnInit {
     const ref = this.dialog.open(FrmProducto, {
       width: '450px',
       data: producto || null
+    });
+
+    ref.afterClosed().subscribe((guardado) => {
+      if (guardado) this.cargarProductos();
+    });
+  }
+
+  // Solo Admin y Bodeguero reciben mercaderia.
+  puedeRegistrarEntrada(): boolean {
+    const rol = this.authService.obtenerRol();
+    return rol === 'Admin' || rol === 'Bodeguero';
+  }
+
+  registrarEntrada(producto: ProductoModel): void {
+    const ref = this.dialog.open(FrmEntradaStock, {
+      width: '400px',
+      data: producto
     });
 
     ref.afterClosed().subscribe((guardado) => {

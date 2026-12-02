@@ -21,7 +21,7 @@ export const routes: Routes = [
   { path: 'proveedores', component: ProveedorComponent, canActivate: [authGuard] },
   { path: 'clientes', component: ClienteComponent, canActivate: [authGuard] },
   { path: 'ventas', component: VentaComponent, canActivate: [authGuard] },
-  { path: 'reportes', component: ReportesComponent, canActivate: [authGuard] },
+  { path: 'reportes', component: ReportesComponent, canActivate: [authGuard], data: { roles: ['Admin', 'Vendedor'] } },
   { path: 'usuarios', component: UsuarioComponent, canActivate: [authGuard], data: { roles: ['Admin'] } },
   { path: 'error403', component: Error403Component },
   { path: '**', component: Error404Component }

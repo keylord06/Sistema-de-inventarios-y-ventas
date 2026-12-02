@@ -15,10 +15,12 @@
       <h2 style="margin: 8px 0 0; font-size: 28px;">{{ productos().length }}</h2>
     </mat-card>
 
-    <mat-card class="tabla-card" style="padding: 20px;">
-      <span style="color: #64748b; font-size: 13px;">Alertas Stock Bajo</span>
-      <h2 style="margin: 8px 0 0; font-size: 28px; color: #dc2626;">{{ productosStockBajo() }}</h2>
-    </mat-card>
+    @if (authService.obtenerRol() !== 'Vendedor') {
+      <mat-card class="tabla-card" style="padding: 20px;">
+        <span style="color: #64748b; font-size: 13px;">Alertas Stock Bajo</span>
+        <h2 style="margin: 8px 0 0; font-size: 28px; color: #dc2626;">{{ productosStockBajo() }}</h2>
+      </mat-card>
+    }
 
     <mat-card class="tabla-card" style="padding: 20px;">
       <span style="color: #64748b; font-size: 13px;">Clientes Activos</span>

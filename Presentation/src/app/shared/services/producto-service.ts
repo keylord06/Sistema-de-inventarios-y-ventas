@@ -29,4 +29,9 @@ export class ProductoService {
   eliminar(id: number): Observable<any> {
     return this.http.delete(`${this.url}/${id}`);
   }
+
+  // Suma stock al producto (recepcion de mercaderia). Admin y Bodeguero.
+  entrada(id: number, cantidad: number): Observable<any> {
+    return this.http.post(`${this.url}/${id}/entrada`, { cantidad });
+  }
 }

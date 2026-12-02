@@ -48,7 +48,8 @@ $app->group('/api', function (RouteCollectorProxy $api) {
     $endpoint->get('/stock-bajo', Producto::class . ':stockBajo');
     $endpoint->get('[/{id}]', Producto::class . ':read');
     $endpoint->post('', Producto::class . ':create')->add(soloRoles([1]));
-    $endpoint->post('/{id}/entrada', Producto::class . ':entrada')->add(soloRoles([1]));
+    // Entrada de stock: Admin y Bodeguero (recibir mercaderia es tarea de bodega).
+    $endpoint->post('/{id}/entrada', Producto::class . ':entrada')->add(soloRoles([1, 3]));
     $endpoint->put('/{id}', Producto::class . ':update')->add(soloRoles([1]));
     $endpoint->delete('/{id}', Producto::class . ':delete')->add(soloRoles([1]));
   });

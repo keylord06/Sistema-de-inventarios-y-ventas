@@ -26,8 +26,8 @@
       <ng-container matColumnDef="acciones">
         <th mat-header-cell *matHeaderCellDef>Acciones</th>
         <td mat-cell *matCellDef="let u">
-          <button mat-icon-button color="primary" (click)="abrirFormulario(u)"><mat-icon>edit</mat-icon></button>
-          <button mat-icon-button [color]="u.activo ? 'warn' : 'primary'" (click)="cambiarEstado(u)">
+          <button mat-icon-button color="primary" title="Editar" (click)="abrirFormulario(u)"><mat-icon>edit</mat-icon></button>
+          <button mat-icon-button [color]="u.activo ? 'warn' : 'primary'" [title]="u.activo ? 'Desactivar' : 'Activar'" (click)="cambiarEstado(u)">
             <mat-icon>{{ u.activo ? 'block' : 'check_circle' }}</mat-icon>
           </button>
         </td>

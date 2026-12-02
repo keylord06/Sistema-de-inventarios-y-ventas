@@ -1,13 +1,18 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { form, FormField, FormRoot, min, required } from '@angular/forms/signals';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { ProductoModel } from '../../../shared/models/product-model';
 import { ProductoService } from '../../../shared/services/producto-service';
 import { FotoProductoService } from '../../../shared/services/foto-producto.service';
+import { CategoriaService } from '../../../shared/services/categoria-service';
+import { ProveedorService } from '../../../shared/services/proveedor-service';
+import { CategoriaModel } from '../../../shared/models/categoria-model';
+import { ProveedorModel } from '../../../shared/models/proveedor-model';
 import { mensajeDeError } from '../../../shared/helpers/error-message';
 
 @Component({
@@ -17,6 +22,7 @@ import { mensajeDeError } from '../../../shared/helpers/error-message';
     MatDialogModule,
     MatFormFieldModule,
     MatInputModule,
+    MatSelectModule,
     MatButtonModule,
     MatIconModule,
     FormRoot,
@@ -25,14 +31,18 @@ import { mensajeDeError } from '../../../shared/helpers/error-message';
   templateUrl: './frm-producto.html',
   styleUrl: './frm-producto.css'
 })
-export class FrmProducto {
+export class FrmProducto implements OnInit {
   private productoService = inject(ProductoService);
   private fotoService = inject(FotoProductoService);
+  private categoriaService = inject(CategoriaService);
+  private proveedorService = inject(ProveedorService);
   private dialogRef = inject(MatDialogRef<FrmProducto>);
   data = inject<ProductoModel | null>(MAT_DIALOG_DATA);
 
   errorMsg = signal<string>('');
   foto = signal<string | null>(null);
+  categorias = signal<CategoriaModel[]>([]);
+  proveedores = signal<ProveedorModel[]>([]);
 
   objProducto = signal<ProductoModel>({
     codigo: this.data?.codigo ?? '',
@@ -78,6 +88,11 @@ export class FrmProducto {
     if (this.data?.codigo) {
       this.fotoService.obtener(this.data.codigo).then((f) => this.foto.set(f));
     }
+  }
+
+  ngOnInit(): void {
+    this.categoriaService.listar().subscribe({ next: (d) => this.categorias.set(d) });
+    this.proveedorService.listar().subscribe({ next: (d) => this.proveedores.set(d) });
   }
 
   async tomarFoto(): Promise<void> {

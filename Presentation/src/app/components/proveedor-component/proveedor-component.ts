@@ -22,7 +22,7 @@ export class ProveedorComponent implements OnInit {
   private dialog = inject(MatDialog);
 
   proveedores = signal<ProveedorModel[]>([]);
-  columnas: string[] = ['nombre', 'telefono', 'email', 'acciones'];
+  columnas: string[] = ['id', 'nombre', 'telefono', 'email', 'acciones'];
 
   ngOnInit(): void {
     this.cargarProveedores();

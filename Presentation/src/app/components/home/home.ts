@@ -4,6 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { TokenService } from '../../shared/services/token.service';
+import { AuthService } from '../../shared/services/auth.service';
 import { ProductoService } from '../../shared/services/producto-service';
 import { VentaService } from '../../shared/services/venta-service';
 import { ClienteService } from '../../shared/services/cliente-service';
@@ -20,6 +21,7 @@ import { ClienteModel } from '../../shared/models/cliente-model';
 })
 export class Home implements OnInit {
   private tokenService = inject(TokenService);
+  authService = inject(AuthService);
   private productoService = inject(ProductoService);
   private ventaService = inject(VentaService);
   private clienteService = inject(ClienteService);

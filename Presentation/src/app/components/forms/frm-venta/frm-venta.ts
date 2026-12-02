@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -22,6 +23,7 @@ import { mensajeDeError } from '../../../shared/helpers/error-message';
     MatDialogModule,
     MatFormFieldModule,
     MatSelectModule,
+    MatAutocompleteModule,
     MatInputModule,
     MatButtonModule,
     MatIconModule
@@ -40,8 +42,21 @@ export class FrmVenta implements OnInit {
   detalles = signal<DetalleVentaModel[]>([]);
 
   clienteSeleccionado: number | null = null;
+  busquedaCliente = signal<string>('');
   productoSeleccionadoId: number | null = null;
   cantidad = 1;
+
+  // Filtra por nombre o por cedula (sin importar guiones ni ceros exactos).
+  clientesFiltrados = computed(() => {
+    const texto = this.busquedaCliente().trim().toLowerCase();
+    if (!texto) return this.clientes();
+
+    const soloDigitos = texto.replace(/\D/g, '');
+    return this.clientes().filter((c) =>
+      c.nombre_completo.toLowerCase().includes(texto) ||
+      (soloDigitos !== '' && c.cedula.replace(/\D/g, '').includes(soloDigitos))
+    );
+  });
 
   totalVenta = computed(() =>
     this.detalles().reduce((acc, item) => acc + item.subtotal, 0)
@@ -52,6 +67,16 @@ export class FrmVenta implements OnInit {
   ngOnInit(): void {
     this.clienteService.listar().subscribe({ next: (c) => this.clientes.set(c) });
     this.productoService.listar().subscribe({ next: (p) => this.productos.set(p) });
+  }
+
+  seleccionarCliente(cliente: ClienteModel | null): void {
+    if (cliente === null) {
+      this.clienteSeleccionado = null;
+      this.busquedaCliente.set('Cliente General');
+    } else {
+      this.clienteSeleccionado = cliente.id ?? null;
+      this.busquedaCliente.set(`${cliente.nombre_completo} (${cliente.cedula})`);
+    }
   }
 
   agregarLinea(): void {

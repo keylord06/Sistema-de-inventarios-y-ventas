@@ -24,8 +24,12 @@
 
     <div style="display: flex; gap: 12px;">
       <mat-form-field appearance="outline" class="w-100">
-        <mat-label>ID Categoría</mat-label>
-        <input matInput type="number" [formField]="frmProducto.categoria_id">
+        <mat-label>Categoría</mat-label>
+        <mat-select [formField]="frmProducto.categoria_id">
+          @for (c of categorias(); track c.id) {
+            <mat-option [value]="c.id">{{ c.nombre }}</mat-option>
+          }
+        </mat-select>
         @if (frmProducto.categoria_id().touched() && frmProducto.categoria_id().invalid()) {
           @for (error of frmProducto.categoria_id().errors(); track error.kind) {
             <mat-error>{{ error.message }}</mat-error>
@@ -34,8 +38,13 @@
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="w-100">
-        <mat-label>ID Proveedor (Opcional)</mat-label>
-        <input matInput type="number" [formField]="frmProducto.proveedor_id">
+        <mat-label>Proveedor (Opcional)</mat-label>
+        <mat-select [formField]="frmProducto.proveedor_id">
+          <mat-option [value]="null">Sin proveedor</mat-option>
+          @for (p of proveedores(); track p.id) {
+            <mat-option [value]="p.id">{{ p.nombre }}</mat-option>
+          }
+        </mat-select>
       </mat-form-field>
     </div>
 

@@ -55,6 +55,11 @@
       <ng-container matColumnDef="acciones">
         <th mat-header-cell *matHeaderCellDef>Acciones</th>
         <td mat-cell *matCellDef="let p">
+          @if (puedeRegistrarEntrada()) {
+            <button mat-icon-button color="accent" title="Registrar entrada" (click)="registrarEntrada(p)">
+              <mat-icon>add_box</mat-icon>
+            </button>
+          }
           <button mat-icon-button color="primary" (click)="abrirFormulario(p)">
             <mat-icon>edit</mat-icon>
           </button>
