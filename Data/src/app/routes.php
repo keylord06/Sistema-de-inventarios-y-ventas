@@ -13,8 +13,11 @@ $app->get('/', function (Request $request, Response $response, array $args) {
 // Ruta temporal de diagnostico del certificado TLS de Aiven. Se elimina
 // despues de confirmar que el despliegue conecta bien.
 $app->get('/debug-ca', function (Request $request, Response $response, array $args) {
-    $path = '/etc/secrets/ca.pem';
+    $path = $_ENV['DB_SSL_CA'] ?? '(vacia)';
     $info = [
+        'DB_SSL' => $_ENV['DB_SSL'] ?? null,
+        'DB_SSL_CA' => $path,
+        'DB_SSL_CA_B64_definida' => isset($_ENV['DB_SSL_CA_B64']) && $_ENV['DB_SSL_CA_B64'] !== '',
         'existe' => file_exists($path),
         'legible' => is_readable($path),
         'permisos' => file_exists($path) ? substr(sprintf('%o', fileperms($path)), -4) : null,
