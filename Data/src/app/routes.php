@@ -10,6 +10,22 @@ $app->get('/', function (Request $request, Response $response, array $args) {
     return $response;
 });
 
+// Ruta temporal de diagnostico del certificado TLS de Aiven. Se elimina
+// despues de confirmar que el despliegue conecta bien.
+$app->get('/debug-ca', function (Request $request, Response $response, array $args) {
+    $path = '/etc/secrets/ca.pem';
+    $info = [
+        'existe' => file_exists($path),
+        'legible' => is_readable($path),
+        'permisos' => file_exists($path) ? substr(sprintf('%o', fileperms($path)), -4) : null,
+        'propietario_uid' => file_exists($path) ? fileowner($path) : null,
+        'proceso_uid' => function_exists('posix_getuid') ? posix_getuid() : null,
+        'primera_linea' => is_readable($path) ? trim(strtok(file_get_contents($path), "\n")) : null,
+    ];
+    $response->getBody()->write(json_encode($info, JSON_PRETTY_PRINT));
+    return $response->withHeader('Content-Type', 'application/json');
+});
+
 $app->group('/api', function (RouteCollectorProxy $api) {
 
     $api->group('/auth', function (RouteCollectorProxy $endpoint) {
