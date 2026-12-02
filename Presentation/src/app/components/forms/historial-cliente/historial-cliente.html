@@ -1,0 +1,39 @@
+<h2 mat-dialog-title>Historial de Compras — {{ data.nombre_completo }}</h2>
+<mat-dialog-content>
+  @if (ventas().length === 0) {
+    <p style="color: #64748b;">Este cliente todavía no tiene ventas registradas.</p>
+  } @else {
+    <table mat-table [dataSource]="ventas()" class="w-100">
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef># Venta</th>
+        <td mat-cell *matCellDef="let v">{{ v.id }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="fecha">
+        <th mat-header-cell *matHeaderCellDef>Fecha</th>
+        <td mat-cell *matCellDef="let v">{{ v.fecha }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="total">
+        <th mat-header-cell *matHeaderCellDef>Total</th>
+        <td mat-cell *matCellDef="let v">₡{{ v.total }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="estado">
+        <th mat-header-cell *matHeaderCellDef>Estado</th>
+        <td mat-cell *matCellDef="let v">{{ v.estado }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="vendedor">
+        <th mat-header-cell *matHeaderCellDef>Vendedor</th>
+        <td mat-cell *matCellDef="let v">{{ v.vendedor }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+      <tr mat-row *matRowDef="let row; columns: columnas;"></tr>
+    </table>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cerrar</button>
+</mat-dialog-actions>

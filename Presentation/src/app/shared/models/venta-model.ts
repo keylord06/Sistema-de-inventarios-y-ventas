@@ -24,3 +24,12 @@ export interface VentaCrearPayload {
   cliente_id: number | null;
   items: { producto_id: number; cantidad: number }[];
 }
+
+// Fila del historial de compras de un cliente (GET /venta/cliente/{id}).
+export interface VentaHistorialModel {
+  id: number;
+  fecha: string;
+  total: number;
+  estado: 'Completada' | 'Anulada';
+  vendedor: string;
+}

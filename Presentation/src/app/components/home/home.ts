@@ -30,6 +30,7 @@ export class Home implements OnInit {
   productos = signal<ProductoModel[]>([]);
   ventas = signal<VentaModel[]>([]);
   clientes = signal<ClienteModel[]>([]);
+  productosStockBajo = signal<ProductoModel[]>([]);
 
   totalIngresos = computed(() =>
     this.ventas()
@@ -37,13 +38,15 @@ export class Home implements OnInit {
       .reduce((acc, v) => acc + Number(v.total), 0)
   );
 
-  productosStockBajo = computed(() =>
-    this.productos().filter((p) => p.stock <= p.stock_minimo).length
-  );
-
   ngOnInit(): void {
     this.productoService.listar().subscribe({ next: (d) => this.productos.set(d) });
     this.ventaService.listar().subscribe({ next: (d) => this.ventas.set(d) });
     this.clienteService.listar().subscribe({ next: (d) => this.clientes.set(d) });
+
+    // Admin y Bodeguero: cuenta de stock bajo via el procedimiento almacenado
+    // sp_productos_stock_bajo, no recalculado en el navegador.
+    if (this.authService.obtenerRol() !== 'Vendedor') {
+      this.productoService.stockBajo().subscribe({ next: (d) => this.productosStockBajo.set(d) });
+    }
   }
 }

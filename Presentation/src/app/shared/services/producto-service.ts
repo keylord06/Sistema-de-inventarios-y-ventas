@@ -34,4 +34,12 @@ export class ProductoService {
   entrada(id: number, cantidad: number): Observable<any> {
     return this.http.post(`${this.url}/${id}/entrada`, { cantidad });
   }
+
+  // Usa el procedimiento almacenado sp_productos_stock_bajo en vez de
+  // traer todos los productos y filtrar en el navegador.
+  stockBajo(): Observable<ProductoModel[]> {
+    return this.http
+      .get<{ data: ProductoModel[] }>(`${this.url}/stock-bajo`)
+      .pipe(map((respuesta) => respuesta.data));
+  }
 }

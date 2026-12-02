@@ -4,9 +4,11 @@
       <h2>Panel Principal</h2>
       <p style="color: #64748b; margin: 4px 0 0;">Bienvenido, {{ usuario?.username || 'Usuario' }}</p>
     </div>
-    <button mat-flat-button color="primary" routerLink="/ventas">
-      <mat-icon>point_of_sale</mat-icon> Nueva Venta
-    </button>
+    @if (authService.obtenerRol() !== 'Bodeguero') {
+      <button mat-flat-button color="primary" routerLink="/ventas">
+        <mat-icon>point_of_sale</mat-icon> Nueva Venta
+      </button>
+    }
   </div>
 
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
@@ -18,7 +20,7 @@
     @if (authService.obtenerRol() !== 'Vendedor') {
       <mat-card class="tabla-card" style="padding: 20px;">
         <span style="color: #64748b; font-size: 13px;">Alertas Stock Bajo</span>
-        <h2 style="margin: 8px 0 0; font-size: 28px; color: #dc2626;">{{ productosStockBajo() }}</h2>
+        <h2 style="margin: 8px 0 0; font-size: 28px; color: #dc2626;">{{ productosStockBajo().length }}</h2>
       </mat-card>
     }
 

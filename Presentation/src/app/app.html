@@ -27,10 +27,12 @@
           <mat-icon matListItemIcon>groups</mat-icon>
           <span matListItemTitle>Clientes</span>
         </a>
-        <a mat-list-item routerLink="/ventas" routerLinkActive="activo">
-          <mat-icon matListItemIcon>point_of_sale</mat-icon>
-          <span matListItemTitle>Ventas</span>
-        </a>
+        @if (authService.obtenerRol() !== 'Bodeguero') {
+          <a mat-list-item routerLink="/ventas" routerLinkActive="activo">
+            <mat-icon matListItemIcon>point_of_sale</mat-icon>
+            <span matListItemTitle>Ventas</span>
+          </a>
+        }
         @if (authService.obtenerRol() !== 'Bodeguero') {
           <a mat-list-item routerLink="/reportes" routerLinkActive="activo">
             <mat-icon matListItemIcon>bar_chart</mat-icon>

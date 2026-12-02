@@ -54,12 +54,12 @@ $app->group('/api', function (RouteCollectorProxy $api) {
     $endpoint->delete('/{id}', Producto::class . ':delete')->add(soloRoles([1]));
   });
 
-  // Venta: cualquier rol autenticado puede vender; solo Admin puede anular una venta ya hecha.
+  // Venta: solo Admin y Vendedor registran ventas; solo Admin puede anular una ya hecha.
   $api->group('/venta', function (RouteCollectorProxy $endpoint) {
     $endpoint->get('/filter/{offset}/{limit}', Venta::class . ':filter');
     $endpoint->get('/cliente/{id}', Venta::class . ':readCliente');
     $endpoint->get('[/{id}]', Venta::class . ':read');
-    $endpoint->post('', Venta::class . ':create');
+    $endpoint->post('', Venta::class . ':create')->add(soloRoles([1, 2]));
     $endpoint->put('/{id}/anular', Venta::class . ':anular')->add(soloRoles([1]));
   });
 });

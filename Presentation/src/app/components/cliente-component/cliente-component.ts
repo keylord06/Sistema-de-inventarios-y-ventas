@@ -7,6 +7,7 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ClienteModel } from '../../shared/models/cliente-model';
 import { ClienteService } from '../../shared/services/cliente-service';
 import { FrmCliente } from '../forms/frm-cliente/frm-cliente';
+import { HistorialCliente } from '../forms/historial-cliente/historial-cliente';
 import { DialogoGeneral } from '../forms/dialogo-general/dialogo-general';
 import { mensajeDeError } from '../../shared/helpers/error-message';
 
@@ -37,6 +38,10 @@ export class ClienteComponent implements OnInit {
   abrirFormulario(cliente?: ClienteModel): void {
     const ref = this.dialog.open(FrmCliente, { width: '430px', data: cliente || null });
     ref.afterClosed().subscribe((ok) => { if (ok) this.cargarClientes(); });
+  }
+
+  verHistorial(cliente: ClienteModel): void {
+    this.dialog.open(HistorialCliente, { width: '600px', data: cliente });
   }
 
   eliminarCliente(cliente: ClienteModel): void {

@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { VentaCrearPayload, VentaModel } from '../models/venta-model';
+import { VentaCrearPayload, VentaHistorialModel, VentaModel } from '../models/venta-model';
 
 @Injectable({
   providedIn: 'root'
@@ -24,5 +24,12 @@ export class VentaService {
 
   anular(id: number): Observable<any> {
     return this.http.put(`${this.url}/${id}/anular`, {});
+  }
+
+  // Historial de compras de un cliente (usa sp_obtener_ventas_cliente).
+  historialCliente(clienteId: number): Observable<VentaHistorialModel[]> {
+    return this.http
+      .get<{ data: VentaHistorialModel[] }>(`${this.url}/cliente/${clienteId}`)
+      .pipe(map((respuesta) => respuesta.data));
   }
 }
