@@ -1,12 +1,12 @@
 @if (authService.estaAutenticado()) {
   <mat-sidenav-container class="layout-container">
-    <mat-sidenav mode="side" opened class="menu-lateral">
+    <mat-sidenav [mode]="esMovil() ? 'over' : 'side'" [opened]="menuAbierto()" class="menu-lateral">
       <div class="logo-box">
         <mat-icon color="primary">inventory</mat-icon>
         <span>Inventario & Ventas</span>
       </div>
 
-      <mat-nav-list>
+      <mat-nav-list (click)="esMovil() && alternarMenu()">
         <a mat-list-item routerLink="/home" routerLinkActive="activo">
           <mat-icon matListItemIcon>dashboard</mat-icon>
           <span matListItemTitle>Inicio</span>
@@ -50,6 +50,9 @@
 
     <mat-sidenav-content>
       <mat-toolbar class="barra-superior">
+        <button mat-icon-button (click)="alternarMenu()">
+          <mat-icon>menu</mat-icon>
+        </button>
         <span style="flex: 1;"></span>
         <button mat-button (click)="cerrarSesion()">
           <mat-icon>logout</mat-icon> Salir
